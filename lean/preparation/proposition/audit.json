@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural subtraction sends a negative signed difference to zero. A positive signed difference is preserved, and zero and one both fail primality.",
+      "clause": "prime-difference-definition",
+      "conclusion": "The conjunction gives a prime-producing exponent and excludes all smaller exponents. Those two obligations characterize the least exponent selected by the source definition.",
+      "definitions": "The source uses a power of two minus the parenthesized Mersenne number. The Lean local constant supplies that entire subtrahend, and both primality tests use the same subtraction order.",
+      "dependencies": "The definition uses natural exponentiation, natural subtraction and Mathlib primality. Each of these operations is defined for every natural exponent under consideration.",
+      "hypotheses": "The source definition applies when a prime-producing exponent exists at the chosen index. The target takes no existence premise and requires its witness to establish existence at index six.",
+      "nonvacuity": "The existential quantifier requires a prime-producing witness. The source list covers indices zero through five, which supplies context for the question at index six.",
+      "quantifiers": "The source introduces the sequence at nonnegative indices. The question fixes the index at six, and the body existentially binds one natural candidate and universally checks every smaller natural exponent.",
+      "scope_and_credit": "Thomas Ordowski gives the definition and the sequence in the fourth Comments paragraph. The registered question specializes the definition to the explicit question mark at index six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both subtractions inside the local constant have positive results because their left operands exceed one. Natural subtraction therefore preserves their ordinary integer values.",
+      "clause": "index-and-constant",
+      "conclusion": "The local constant is the number obtained by subtracting one from two to the sixty-third power, exactly the number specified in the manuscript assumptions.",
+      "definitions": "At the selected index the inner power of two is sixty-four, giving sixty-three after subtracting one. The outer power of two then has one subtracted from it.",
+      "dependencies": "The sixty-three follows by substitution into Ordowski's original expression. The fixed constant requires no theorem about Mersenne primes or Riesel numbers.",
+      "hypotheses": "The specialization is unconditional. The type annotation on six and the natural type of the local constant fix the arithmetic in the source domain.",
+      "nonvacuity": "The fixed index restricts the problem to a single source entry while leaving the exponent unrestricted. The witness and all competing exponents use this same parameter.",
+      "quantifiers": "The problem fixes the index at six. Candidate exponents still range over all natural numbers, and every primality test uses the same fixed subtrahend.",
+      "scope_and_credit": "The specialization is determined by the seventh position of Ordowski's list beginning at index zero. The manuscript makes that implicit index explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponents through sixty-two yield zero by natural subtraction. Exponent sixty-three yields one. Neither value can satisfy the required primality predicate.",
+      "clause": "prime-witness",
+      "conclusion": "A valid witness produces a prime in the stated subtraction direction. Combined with the universal exclusion of smaller exponents, it supplies the requested least exponent.",
+      "definitions": "The candidate difference is its power of two with the fixed Mersenne number subtracted. Nat.Prime tests the natural value of that difference.",
+      "dependencies": "The witness obligation uses the fixed constant and Mathlib's natural primality predicate. The nearby additive result and Crocker's reverse-difference result supply no witness.",
+      "hypotheses": "The target supplies no assumed prime, numerical search bound or previously established existence at index six. Primality is a proof obligation for the chosen candidate.",
+      "nonvacuity": "The outer existential cannot be discharged by a vacuous universal argument. It needs an exponent with a genuine positive prime difference.",
+      "quantifiers": "There is one existentially quantified natural exponent at the fixed index. The candidate must satisfy the first conjunct of the target.",
+      "scope_and_credit": "The witness is demanded by the question mark in Ordowski's list. The six numerical entries reported by Ordowski concern earlier indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict bound excludes the witness from the negative tests. Small exponents whose signed differences are negative already have zero natural difference.",
+      "clause": "smaller-exponents",
+      "conclusion": "The negative primality conclusion for every smaller competitor is the minimality certificate, and the witness itself is covered by the separate positive conjunct.",
+      "definitions": "Every competitor is tested by subtracting the identical fixed Mersenne number from its own power of two, then testing primality of the resulting natural value.",
+      "dependencies": "Minimality uses natural order and natural primality. The same fixed subtrahend and the existentially chosen exponent are shared across the two conjuncts.",
+      "hypotheses": "Strict inequality is the sole condition on a competing exponent. The comparison includes zero whenever it lies below the chosen witness.",
+      "nonvacuity": "A candidate giving a prime is insufficient by itself. Any smaller prime-producing exponent would falsify this universally quantified part of its certificate.",
+      "quantifiers": "The universal quantifier ranges over all natural exponents. Its implication imposes exclusion for exactly those exponents strictly smaller than the chosen witness.",
+      "scope_and_credit": "The minimum comes from the phrase smallest exponent in Ordowski's definition. The manuscript expands that phrase into the explicit obligation to rule out smaller exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent zero the signed difference is negative and its natural value is zero. At exponent sixty-three the difference is one, which is also excluded by primality.",
+      "clause": "natural-domain-and-positive-primality",
+      "conclusion": "The same representation preserves primality of each signed difference and nonprimality of each smaller signed difference, under the source convention for positive primes.",
+      "definitions": "The signed source difference is represented by natural subtraction. A negative difference becomes zero and each nonnegative difference is preserved.",
+      "dependencies": "This correspondence uses the usual interpretation of positive integer primes and the behavior of natural subtraction. It requires no classification of absolute differences.",
+      "hypotheses": "Exponents are allowed to start at zero. Primality already entails that the resulting difference is at least two, so the natural predicate enforces the positive-prime convention.",
+      "nonvacuity": "Beginning at exponent sixty-four, the signed difference is positive. The target still requires some actual prime and a certificate of its minimal exponent.",
+      "quantifiers": "The candidate and each competitor are quantified over natural numbers. The positivity of an admissible difference follows from the primality predicate.",
+      "scope_and_credit": "The signed order belongs to Ordowski's definition at the end of the fourth Comments paragraph. The nearby discussion of absolute differences has a separate scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e4d8456b9c5e3bc2062167f905788cbba5e3debf344fcaebd258f178f03b0e22",
+  "repository": "lean4human/L4H-20261210-235430-4A40-OrdowskiA369378NextPrimeDifferenceExponent",
+  "reviewer_operation": "site-review-h4G6iA4mVGAhitxzNRpkddlx4TdpYFbmG_SRnu7gxWo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Thomas Ordowski's OEIS comments agree on the signed difference and the least exponent. Starting the printed list at index zero locates its question mark at index six. The target substitutes that index into the subtrahend, then requires a prime witness and excludes every smaller natural exponent. Natural subtraction preserves positive differences and maps negative ones to the nonprime value zero. The earlier entries provide context. The adjacent additive conjecture and dual Riesel discussion ask separate questions.",
+  "source_digest": "af9eba337daa63c7d45d2491c0b411bee1682febe808613795171647ace08ec4",
+  "target_id": "proposition"
+}

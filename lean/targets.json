@@ -24,6 +24,30 @@
           "value": "确定原文空缺的下一项，需要找到与给定梅森数之差为素数的二的幂，并证明该指数最小。"
         }
       },
+      "review": {
+        "boundary_cases": "Negative signed differences truncate to zero in natural subtraction. At exponent sixty-three the difference is one. None of these values is prime.",
+        "correspondence": {
+          "conclusion": "Produce a natural exponent with a prime difference and show that every smaller natural exponent has a nonprime difference.",
+          "correspondence": "The local constant fixes the source subtrahend. The existential and its first conjunct give the prime witness, while the universal implication gives the exclusion of all smaller exponents.",
+          "definitions": "Subtract the fixed Mersenne number from the candidate power of two. At index six the subtrahend is one less than two to the sixty-third power.",
+          "hypotheses": "The index is fixed at six, exponents are nonnegative integers, and admissible differences are positive primes. The target assumes no existence of a prime-producing exponent.",
+          "reviewer": "site-review-h4G6iA4mVGAhitxzNRpkddlx4TdpYFbmG_SRnu7gxWo",
+          "scope": "The target addresses exactly Ordowski's seventh prime difference entry. The earlier six entries describe the sequence, and the adjacent additive and dual Riesel questions have separate scopes.",
+          "source_statement": "The last sentence of the fourth Comments paragraph defines the least prime-producing exponent and marks the seventh entry as unknown, with the list indexed from zero."
+        },
+        "dependencies": "The target imports Mathlib for natural arithmetic and primality. Its statement has no dependency on the adjacent OEIS conjectures or an upstream proof.",
+        "domains": "The candidate and its competitors range over the natural numbers, including zero. The index six is fixed and is not quantified in the target.",
+        "evidence": {
+          "audit_sha256": "1207c469f0a9c7e64db8a2f4ecb393b235b0e1782fece8a96a5688e2e28bac38",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e4d8456b9c5e3bc2062167f905788cbba5e3debf344fcaebd258f178f03b0e22"
+        },
+        "nonvacuity": "The outer existential requires a prime-producing exponent, so ruling out small exponents alone cannot establish the proposition.",
+        "preparer": "site-publication-4ca8ab46a5c868d208874d7e7e61deb8aea91f71",
+        "reviewer": "site-review-h4G6iA4mVGAhitxzNRpkddlx4TdpYFbmG_SRnu7gxWo",
+        "source_sha256": "af9eba337daa63c7d45d2491c0b411bee1682febe808613795171647ace08ec4",
+        "target_digest": "56669b48f5633e7e9bb921bd6ea8ac08051ca5d16bc6cf48d6c54fa9b31d589f"
+      },
       "source": {
         "authors": [
           "Thomas Ordowski"
@@ -34,7 +58,7 @@
         "revision": "4ca8ab46a5c868d208874d7e7e61deb8aea91f71",
         "sha256": "af9eba337daa63c7d45d2491c0b411bee1682febe808613795171647ace08ec4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "56669b48f5633e7e9bb921bd6ea8ac08051ca5d16bc6cf48d6c54fa9b31d589f"
     }
   }

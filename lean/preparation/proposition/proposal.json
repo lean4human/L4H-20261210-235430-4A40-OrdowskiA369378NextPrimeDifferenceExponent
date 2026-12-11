@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, let $b(n)$ be the smallest nonnegative integer $k$ for which $2^k-\\bigl(2^{2^n-1}-1\\bigr)$ is prime, whenever such an exponent exists.",
+      "id": "prime-difference-definition",
+      "lean_fragment": "  let mersenne : ℕ := 2 ^ (2 ^ (6 : ℕ) - 1) - 1\n  ∃ k : ℕ,\n    Nat.Prime (2 ^ k - mersenne) ∧\n      ∀ j : ℕ, j < k → ¬ Nat.Prime (2 ^ j - mersenne)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index is fixed at $n=6$, so the number subtracted from each power of two is $2^{63}-1$.",
+      "id": "index-and-constant",
+      "lean_fragment": "  let mersenne : ℕ := 2 ^ (2 ^ (6 : ℕ) - 1) - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine $b(6)$. Give the exponent, prove that its difference is prime",
+      "id": "prime-witness",
+      "lean_fragment": "  ∃ k : ℕ,\n    Nat.Prime (2 ^ k - mersenne)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "rule out every smaller nonnegative exponent.",
+      "id": "smaller-exponents",
+      "lean_fragment": "      ∀ j : ℕ, j < k → ¬ Nat.Prime (2 ^ j - mersenne)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exponents range over the nonnegative integers. An admissible difference is a positive prime.",
+      "id": "natural-domain-and-positive-primality",
+      "lean_fragment": "  ∃ k : ℕ,\n    Nat.Prime (2 ^ k - mersenne) ∧\n      ∀ j : ℕ, j < k → ¬ Nat.Prime (2 ^ j - mersenne)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ca8ab46a5c868d208874d7e7e61deb8aea91f71",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the index at six and requires a nonnegative exponent whose difference is prime, together with a certificate that every smaller nonnegative exponent fails.",
+      "credit": "Thomas Ordowski posed the missing entry in the fourth Comments paragraph of his OEIS entry A369378. The entry dates to January 2024.",
+      "motivation": "Ordowski listed the first six least exponents for which subtracting the prescribed Mersenne number from a power of two gives a prime, and left the next entry open.",
+      "statement": "For each nonnegative integer $n$, let $b(n)$ be the smallest nonnegative integer $k$ for which $2^k-\\bigl(2^{2^n-1}-1\\bigr)$ is prime, whenever such an exponent exists. Ordowski lists $1,2,39,47,447,191$ for $b(0)$ through $b(5)$.\n\nDetermine $b(6)$. Give the exponent, prove that its difference is prime, and rule out every smaller nonnegative exponent.",
+      "title": "The next term in Ordowski’s prime difference sequence"
+    },
+    "zh": {
+      "contribution": "形式化把数列下标固定为六，要求给出一个使差值为素数的非负整数指数，并证明所有更小的非负整数指数均不能得到素数。",
+      "credit": "托马斯·奥尔多夫斯基在整数数列在线百科全书条目 A369378 的评论第四段提出了这个缺项。该条目于二〇二四年一月署名。",
+      "motivation": "奥尔多夫斯基考察从二的幂中减去指定梅森数何时得到素数。他列出了前六项各自的最小指数，并用问号留下第七项。",
+      "statement": "对每个非负整数 $n$，若存在非负整数 $k$ 使 $2^k-\\bigl(2^{2^n-1}-1\\bigr)$ 为素数，则定义 $b(n)$ 为满足条件的最小 $k$。奥尔多夫斯基列出 $b(0)$ 到 $b(5)$ 的值为 $1,2,39,47,447,191$。\n\n求 $b(6)$。给出该指数，证明相应差值为素数，并排除所有更小的非负整数指数。",
+      "title": "奥尔多夫斯基素数差数列的下一项"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-235430-4A40-OrdowskiA369378NextPrimeDifferenceExponent",
+  "review_scope": {
+    "boundary_cases": "Negative signed differences truncate to zero in natural subtraction. At exponent sixty-three the difference is one. None of these values is prime.",
+    "correspondence": {
+      "conclusion": "Produce a natural exponent with a prime difference and show that every smaller natural exponent has a nonprime difference.",
+      "correspondence": "The local constant fixes the source subtrahend. The existential and its first conjunct give the prime witness, while the universal implication gives the exclusion of all smaller exponents.",
+      "definitions": "Subtract the fixed Mersenne number from the candidate power of two. At index six the subtrahend is one less than two to the sixty-third power.",
+      "hypotheses": "The index is fixed at six, exponents are nonnegative integers, and admissible differences are positive primes. The target assumes no existence of a prime-producing exponent.",
+      "reviewer": "site-review-h4G6iA4mVGAhitxzNRpkddlx4TdpYFbmG_SRnu7gxWo",
+      "scope": "The target addresses exactly Ordowski's seventh prime difference entry. The earlier six entries describe the sequence, and the adjacent additive and dual Riesel questions have separate scopes.",
+      "source_statement": "The last sentence of the fourth Comments paragraph defines the least prime-producing exponent and marks the seventh entry as unknown, with the list indexed from zero."
+    },
+    "dependencies": "The target imports Mathlib for natural arithmetic and primality. Its statement has no dependency on the adjacent OEIS conjectures or an upstream proof.",
+    "domains": "The candidate and its competitors range over the natural numbers, including zero. The index six is fixed and is not quantified in the target.",
+    "nonvacuity": "The outer existential requires a prime-producing exponent, so ruling out small exponents alone cannot establish the proposition.",
+    "preparer": "site-publication-4ca8ab46a5c868d208874d7e7e61deb8aea91f71",
+    "reviewer": "site-review-h4G6iA4mVGAhitxzNRpkddlx4TdpYFbmG_SRnu7gxWo",
+    "source_sha256": "af9eba337daa63c7d45d2491c0b411bee1682febe808613795171647ace08ec4",
+    "target_digest": "56669b48f5633e7e9bb921bd6ea8ac08051ca5d16bc6cf48d6c54fa9b31d589f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas Ordowski"
+    ],
+    "locator": "The last sentence of the fourth paragraph of the Comments section, at the question mark after the six listed values.",
+    "path": "README.md",
+    "prior_credit": "Thomas Ordowski defines the sequence and leaves its next term as a question in his OEIS entry.",
+    "revision": "4ca8ab46a5c868d208874d7e7e61deb8aea91f71",
+    "sha256": "af9eba337daa63c7d45d2491c0b411bee1682febe808613795171647ace08ec4"
+  },
+  "source_digest": "af9eba337daa63c7d45d2491c0b411bee1682febe808613795171647ace08ec4",
+  "sources": {
+    "README.md": {
+      "sha256": "af9eba337daa63c7d45d2491c0b411bee1682febe808613795171647ace08ec4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let mersenne : ℕ := 2 ^ (2 ^ (6 : ℕ) - 1) - 1\n  ∃ k : ℕ,\n    Nat.Prime (2 ^ k - mersenne) ∧\n      ∀ j : ℕ, j < k → ¬ Nat.Prime (2 ^ j - mersenne)\n",
+    "state": "preparing",
+    "target_digest": "56669b48f5633e7e9bb921bd6ea8ac08051ca5d16bc6cf48d6c54fa9b31d589f"
+  },
+  "target_id": "proposition"
+}
